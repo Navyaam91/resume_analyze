@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; background: #f5f5f3; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 2rem; width: 100%; max-width: 480px; }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .icon { width: 56px; height: 56px; background: #e6f1fb; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+        h1 { font-size: 22px; font-weight: 500; margin-bottom: 6px; }
+        .subtitle { font-size: 14px; color: #666; }
+        .drop-zone { border: 1.5px dashed #ccc; border-radius: 8px; padding: 2rem; text-align: center; cursor: pointer; margin-bottom: 1.5rem; }
+        .drop-zone:hover { background: #f9f9f9; }
+        .drop-zone p { font-size: 14px; color: #444; margin-top: 8px; }
+        .drop-zone span { font-size: 13px; color: #888; }
+        label { display: block; font-size: 13px; font-weight: 500; color: #555; margin-bottom: 6px; }
+        input[type="text"] { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 1.25rem; }
+        button[type="submit"] { width: 100%; padding: 10px; background: #185FA5; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        button[type="submit"]:hover { background: #0c447c; }
+        .note { text-align: center; font-size: 12px; color: #aaa; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <div class="icon">📄</div>
+        <h1>Resume analyzer</h1>
+        <p class="subtitle">Upload your resume to get instant AI-powered feedback</p>
+    </div>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="drop-zone" onclick="document.getElementById('resume').click()">
+            <p>Drop your resume here</p>
+            <span>or click to browse — PDF, DOC, DOCX</span>
+            {{ form.as_p }}
+        </div>
+        <label for="job_role">Job role (optional)</label>
+        <input type="text" name="job_role" placeholder="e.g. Software Engineer...">
+        <button type="submit">Analyze resume</button>
+        <p class="note">Your file is processed securely and never stored</p>
+    </form>
+</div>
+</body>
+</html>
